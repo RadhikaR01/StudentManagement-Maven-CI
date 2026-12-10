@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+    commands:
+      - echo Installing Java environment
+  pre_build:
+    commands:
+      - echo Starting Maven build
+      - mvn -version
+  build:
+    commands:
+      - echo Running regression tests
+      - mvn -B clean verify
+  post_build:
+    commands:
+      - echo Maven build completed
+
+reports:
+  StudentManagement-Regression:
+    files:
+      - 'TEST-*.xml'
+    base-directory: 'target/surefire-reports'
+    file-format: JUNITXML
+
+artifacts:
+  files:
+    - target/*.jar
